@@ -1,0 +1,8 @@
+digraph G { graph [rankdir=LR, bgcolor="white",pad=.2]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial"]; edge [fontname="Arial",fontsize=9];
+"Administrador" -> "Listar rol" [label=""];
+"Administrador" -> "Buscar rol" [label=""];
+"Administrador" -> "Registrar rol" [label=""];
+"Administrador" -> "Actualizar rol" [label=""];
+"Administrador" -> "Deshabilitar rol" [label=""];
+"Administrador" -> "Habilitar rol" [label=""];
+}

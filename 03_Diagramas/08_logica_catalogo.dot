@@ -1,0 +1,25 @@
+digraph G { graph [rankdir=LR, bgcolor="white",pad=.2]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial"]; edge [fontname="Arial",fontsize=9];
+"catalogo Controllers" -> "DomainService" -> "DomainRepository" -> "JdbcTemplate";
+"JdbcTemplate" -> "areaempleo" [label="accede"];
+"JdbcTemplate" -> "bloque" [label="accede"];
+"JdbcTemplate" -> "cargo" [label="accede"];
+"JdbcTemplate" -> "categorialibro" [label="accede"];
+"JdbcTemplate" -> "conceptopago" [label="accede"];
+"JdbcTemplate" -> "diasemana" [label="accede"];
+"JdbcTemplate" -> "distrito" [label="accede"];
+"JdbcTemplate" -> "editorial" [label="accede"];
+"JdbcTemplate" -> "estadoaula" [label="accede"];
+"JdbcTemplate" -> "estadocivil" [label="accede"];
+"JdbcTemplate" -> "estadomatricula" [label="accede"];
+"JdbcTemplate" -> "estadopago" [label="accede"];
+"JdbcTemplate" -> "estadoprestamolibro" [label="accede"];
+"JdbcTemplate" -> "gradoinstruccion" [label="accede"];
+"JdbcTemplate" -> "metodopago" [label="accede"];
+"JdbcTemplate" -> "rollms" [label="accede"];
+"JdbcTemplate" -> "sexo" [label="accede"];
+"JdbcTemplate" -> "tipoaula" [label="accede"];
+"JdbcTemplate" -> "tipocalificacion" [label="accede"];
+"JdbcTemplate" -> "tipodocumento" [label="accede"];
+"JdbcTemplate" -> "tipomatricula" [label="accede"];
+"JdbcTemplate" -> "ubicacion" [label="accede"];
+}

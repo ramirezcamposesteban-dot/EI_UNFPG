@@ -1,0 +1,16 @@
+digraph G { graph [rankdir=LR, bgcolor="white",pad=.2]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial"]; edge [fontname="Arial",fontsize=9];
+"academico Controllers" -> "DomainService" -> "DomainRepository" -> "JdbcTemplate";
+"JdbcTemplate" -> "facultad" [label="accede"];
+"JdbcTemplate" -> "aula" [label="accede"];
+"JdbcTemplate" -> "periodoacademico" [label="accede"];
+"JdbcTemplate" -> "programa" [label="accede"];
+"JdbcTemplate" -> "planestudio" [label="accede"];
+"JdbcTemplate" -> "curso" [label="accede"];
+"JdbcTemplate" -> "seccion" [label="accede"];
+"JdbcTemplate" -> "horario" [label="accede"];
+"JdbcTemplate" -> "matricula" [label="accede"];
+"JdbcTemplate" -> "detallematricula" [label="accede"];
+"JdbcTemplate" -> "calificacion" [label="accede"];
+"JdbcTemplate" -> "asistencia" [label="accede"];
+"JdbcTemplate" -> "traslado" [label="accede"];
+}

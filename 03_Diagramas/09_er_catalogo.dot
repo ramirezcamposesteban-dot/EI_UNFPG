@@ -1,0 +1,25 @@
+digraph G { graph [rankdir=LR, bgcolor="white",pad=.2,nodesep=.25,ranksep=.45]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial",fontsize=11]; edge [fontname="Arial",fontsize=9];
+"estadopago" [shape=record,label="{estadopago|codestp\lnomestp\lestestp\l}",fillcolor="#e7effa"];
+"metodopago" [shape=record,label="{metodopago|codmetp\lnommetp\lestmetp\l}",fillcolor="#e7effa"];
+"estadomatricula" [shape=record,label="{estadomatricula|codestm\lnomestm\lestestm\l}",fillcolor="#e7effa"];
+"tipomatricula" [shape=record,label="{tipomatricula|codtipm\lnomtipm\ldestipm\lesttipm\l}",fillcolor="#e7effa"];
+"rollms" [shape=record,label="{rollms|codroll\lnomroll\lestroll\l}",fillcolor="#e7effa"];
+"diasemana" [shape=record,label="{diasemana|coddias\lnomdias\lestdias\l}",fillcolor="#e7effa"];
+"categorialibro" [shape=record,label="{categorialibro|codcatl\lnomcatl\lestcatl\l}",fillcolor="#e7effa"];
+"distrito" [shape=record,label="{distrito|coddis\lnomdis\lestdis\l}",fillcolor="#e7effa"];
+"sexo" [shape=record,label="{sexo|codsex\lnomsex\lestsex\l}",fillcolor="#e7effa"];
+"tipodocumento" [shape=record,label="{tipodocumento|codtipd\lnomtipd\lesttipd\l}",fillcolor="#e7effa"];
+"areaempleo" [shape=record,label="{areaempleo|codare\lnomare\lestare\l}",fillcolor="#e7effa"];
+"cargo" [shape=record,label="{cargo|codcar\lnomcar\lestcar\l}",fillcolor="#e7effa"];
+"tipoaula" [shape=record,label="{tipoaula|codtipa\lnomtipa\lesttipa\l}",fillcolor="#e7effa"];
+"ubicacion" [shape=record,label="{ubicacion|codubi\lnomubi\ldesubi\lestubi\l}",fillcolor="#e7effa"];
+"bloque" [shape=record,label="{bloque|codblo\lnomblo\liniblo\lfinblo\lestblo\l}",fillcolor="#e7effa"];
+"conceptopago" [shape=record,label="{conceptopago|codconp\lnomconp\ldesconp\lestconp\l}",fillcolor="#e7effa"];
+"estadocivil" [shape=record,label="{estadocivil|codestc\lnomestc\lestestc\l}",fillcolor="#e7effa"];
+"gradoinstruccion" [shape=record,label="{gradoinstruccion|codgrai\lnomgrai\lestgrai\l}",fillcolor="#e7effa"];
+"estadoaula" [shape=record,label="{estadoaula|codesta\lnomesta\lestesta\l}",fillcolor="#e7effa"];
+"tipocalificacion" [shape=record,label="{tipocalificacion|codtipc\lnomtipc\lesttipc\l}",fillcolor="#e7effa"];
+"editorial" [shape=record,label="{editorial|codedi\lnomedi\lestedi\l}",fillcolor="#e7effa"];
+"estadoprestamolibro" [shape=record,label="{estadoprestamolibro|codestl\lnomestl\lestestl\l}",fillcolor="#e7effa"];
+
+}

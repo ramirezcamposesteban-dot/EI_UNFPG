@@ -1,0 +1,8 @@
+digraph G { graph [rankdir=LR, bgcolor="white",pad=.2]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial"]; edge [fontname="Arial",fontsize=9];
+"Administrador" -> "Listar distrito" [label=""];
+"Administrador" -> "Buscar distrito" [label=""];
+"Administrador" -> "Registrar distrito" [label=""];
+"Administrador" -> "Actualizar distrito" [label=""];
+"Administrador" -> "Deshabilitar distrito" [label=""];
+"Administrador" -> "Habilitar distrito" [label=""];
+}

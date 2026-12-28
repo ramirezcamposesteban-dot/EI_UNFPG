@@ -1,0 +1,8 @@
+digraph G { graph [rankdir=LR, bgcolor="white",pad=.2]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial"]; edge [fontname="Arial",fontsize=9];
+"Tesoreria" -> "Listar ordenpago" [label=""];
+"Tesoreria" -> "Buscar ordenpago" [label=""];
+"Tesoreria" -> "Registrar ordenpago" [label=""];
+"Tesoreria" -> "Actualizar ordenpago" [label=""];
+"Tesoreria" -> "Deshabilitar ordenpago" [label=""];
+"Tesoreria" -> "Habilitar ordenpago" [label=""];
+}

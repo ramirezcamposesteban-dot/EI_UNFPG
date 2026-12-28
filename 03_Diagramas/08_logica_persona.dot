@@ -1,0 +1,8 @@
+digraph G { graph [rankdir=LR, bgcolor="white",pad=.2]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial"]; edge [fontname="Arial",fontsize=9];
+"persona Controllers" -> "DomainService" -> "DomainRepository" -> "JdbcTemplate";
+"JdbcTemplate" -> "alumno" [label="accede"];
+"JdbcTemplate" -> "docente" [label="accede"];
+"JdbcTemplate" -> "docentegrado" [label="accede"];
+"JdbcTemplate" -> "empleado" [label="accede"];
+"JdbcTemplate" -> "empleadogrado" [label="accede"];
+}

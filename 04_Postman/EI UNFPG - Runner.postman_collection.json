@@ -1,0 +1,2678 @@
+{
+  "info": {
+    "_postman_id": "2c789071-8ec0-4f93-98cc-c0e6304a8cb6",
+    "name": "EI UNFPG - Runner",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57999865",
+    "_collection_link": "https://go.postman.co/collection/57999865-2c789071-8ec0-4f93-98cc-c0e6304a8cb6?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "academico",
+      "item": [
+        {
+          "name": "01 Listar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/academico/facultad",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "academico",
+                "facultad"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 Buscar existente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/academico/facultad/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "academico",
+                "facultad",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 Crear",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"marca\",String(Date.now()).slice(-10));",
+                  "pm.collectionVariables.set(\"dni\",String(Date.now()).slice(-8));",
+                  "pm.collectionVariables.unset(\"id_academico\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+                  "if(pm.response.code===201){const v=pm.response.json()[\"codfac\"]; pm.test(\"ID nuevo valido\",()=>pm.expect(Number(v)).to.be.above(0)); if(/^\\d+$/.test(String(v)) && Number(v)>0) pm.collectionVariables.set(\"id_academico\",String(v));}",
+                  "if(!pm.collectionVariables.get(\"id_academico\")) pm.execution.setNextRequest(null);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomfac\": \"Facultad PAaaa prueba \",\n  \"desfac\": \"Prueba\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/academico/facultad",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "academico",
+                "facultad"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 Actualizar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"codfac\"])).to.eql(pm.collectionVariables.get(\"id_academico\")));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_academico\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_academico\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomfac\": \"Facultad PA4 act.\",\n  \"desfac\": \"Prueba\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/academico/facultad/4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "academico",
+                "facultad",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 Deshabilitar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"codfac\"])).to.eql(pm.collectionVariables.get(\"id_academico\")));",
+                  "pm.test(\"Estado logico correcto\",()=>pm.expect([ false, 0 ]).to.include(pm.response.json()[\"estfac\"]));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_academico\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_academico\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/academico/facultad/4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "academico",
+                "facultad",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 Habilitar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"codfac\"])).to.eql(pm.collectionVariables.get(\"id_academico\")));",
+                  "pm.test(\"Estado logico correcto\",()=>pm.expect([ true, 1 ]).to.include(pm.response.json()[\"estfac\"]));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_academico\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_academico\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/academico/facultad/4/habilitar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "academico",
+                "facultad",
+                "4",
+                "habilitar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 Error 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/academico/facultad/99999999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "academico",
+                "facultad",
+                "99999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 Error 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\",()=>pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/academico/facultad",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "academico",
+                "facultad"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "financiero",
+      "item": [
+        {
+          "name": "01 Listar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/financiero/ordenpago",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "financiero",
+                "ordenpago"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 Buscar existente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/financiero/ordenpago/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "financiero",
+                "ordenpago",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 Crear",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"marca\",String(Date.now()).slice(-10));",
+                  "pm.collectionVariables.set(\"dni\",String(Date.now()).slice(-8));",
+                  "pm.collectionVariables.unset(\"id_financiero\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+                  "if(pm.response.code===201){const v=pm.response.json()[\"codordpag\"]; pm.test(\"ID nuevo valido\",()=>pm.expect(Number(v)).to.be.above(0)); if(/^\\d+$/.test(String(v)) && Number(v)>0) pm.collectionVariables.set(\"id_financiero\",String(v));}",
+                  "if(!pm.collectionVariables.get(\"id_financiero\")) pm.execution.setNextRequest(null);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecordpag\": \"2026-11-26 12:00:00\",\n  \"monto\": 25,\n  \"nummat\": 1,\n  \"codconp\": 1,\n  \"codmetp\": 1,\n  \"codestp\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/financiero/ordenpago",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "financiero",
+                "ordenpago"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 Actualizar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"codordpag\"])).to.eql(pm.collectionVariables.get(\"id_financiero\")));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_financiero\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_financiero\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecordpag\": \"2026-11-26 12:00:00\",\n  \"monto\": 30,\n  \"nummat\": 1,\n  \"codconp\": 1,\n  \"codmetp\": 1,\n  \"codestp\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/financiero/ordenpago/21",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "financiero",
+                "ordenpago",
+                "21"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 Deshabilitar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"codordpag\"])).to.eql(pm.collectionVariables.get(\"id_financiero\")));",
+                  "pm.test(\"Estado logico correcto\",()=>pm.expect([ false, 0 ]).to.include(pm.response.json()[\"estordpag\"]));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_financiero\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_financiero\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/financiero/ordenpago/21",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "financiero",
+                "ordenpago",
+                "21"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 Habilitar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"codordpag\"])).to.eql(pm.collectionVariables.get(\"id_financiero\")));",
+                  "pm.test(\"Estado logico correcto\",()=>pm.expect([ true, 1 ]).to.include(pm.response.json()[\"estordpag\"]));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_financiero\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_financiero\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/financiero/ordenpago/21/habilitar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "financiero",
+                "ordenpago",
+                "21",
+                "habilitar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 Error 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/financiero/ordenpago/99999999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "financiero",
+                "ordenpago",
+                "99999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 Error 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\",()=>pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}hfghghfg",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/financiero/ordenpago",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "financiero",
+                "ordenpago"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09 Proceso integrado consulta-deuda",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"Respuesta integrada con dos entidades\",()=>pm.expect(Object.keys(pm.response.json()).length).to.be.at.least(2));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/financiero/procesos/consulta-deuda/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "financiero",
+                "procesos",
+                "consulta-deuda",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "biblioteca",
+      "item": [
+        {
+          "name": "01 Listar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/biblioteca/libro",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "biblioteca",
+                "libro"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 Buscar existente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/biblioteca/libro/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "biblioteca",
+                "libro",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 Crear",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"marca\",String(Date.now()).slice(-10));",
+                  "pm.collectionVariables.set(\"dni\",String(Date.now()).slice(-8));",
+                  "pm.collectionVariables.unset(\"id_biblioteca\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+                  "if(pm.response.code===201){const v=pm.response.json()[\"codlib\"]; pm.test(\"ID nuevo valido\",()=>pm.expect(Number(v)).to.be.above(0)); if(/^\\d+$/.test(String(v)) && Number(v)>0) pm.collectionVariables.set(\"id_biblioteca\",String(v));}",
+                  "if(!pm.collectionVariables.get(\"id_biblioteca\")) pm.execution.setNextRequest(null);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titlib\": \"Libro PA4 prueba\",\n  \"autlib\": \"Autor de prueba\",\n  \"codcatl\": 1,\n  \"codedi\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/biblioteca/libro",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "biblioteca",
+                "libro"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 Actualizar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"codlib\"])).to.eql(pm.collectionVariables.get(\"id_biblioteca\")));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_biblioteca\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_biblioteca\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titlib\": \"Libro PA4 act.\",\n  \"autlib\": \"Autor de prueba\",\n  \"codcatl\": 1,\n  \"codedi\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/biblioteca/libro/9",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "biblioteca",
+                "libro",
+                "9"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 Deshabilitar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"codlib\"])).to.eql(pm.collectionVariables.get(\"id_biblioteca\")));",
+                  "pm.test(\"Estado logico correcto\",()=>pm.expect([ false, 0 ]).to.include(pm.response.json()[\"estlib\"]));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_biblioteca\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_biblioteca\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/biblioteca/libro/9",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "biblioteca",
+                "libro",
+                "9"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 Habilitar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"codlib\"])).to.eql(pm.collectionVariables.get(\"id_biblioteca\")));",
+                  "pm.test(\"Estado logico correcto\",()=>pm.expect([ true, 1 ]).to.include(pm.response.json()[\"estlib\"]));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_biblioteca\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_biblioteca\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/biblioteca/libro/9/habilitar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "biblioteca",
+                "libro",
+                "9",
+                "habilitar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 Error 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/biblioteca/libro/99999999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "biblioteca",
+                "libro",
+                "99999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 Error 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\",()=>pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}fadfasdfas",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/biblioteca/libro",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "biblioteca",
+                "libro"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09 Proceso integrado consulta-prestamo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"Respuesta integrada con dos entidades\",()=>pm.expect(Object.keys(pm.response.json()).length).to.be.at.least(2));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/biblioteca/procesos/consulta-prestamo/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "biblioteca",
+                "procesos",
+                "consulta-prestamo",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "aulavirtual",
+      "item": [
+        {
+          "name": "01 Listar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/aulavirtual/evaluacionlms",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "aulavirtual",
+                "evaluacionlms"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 Buscar existente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/aulavirtual/evaluacionlms/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "aulavirtual",
+                "evaluacionlms",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 Crear",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"marca\",String(Date.now()).slice(-10));",
+                  "pm.collectionVariables.set(\"dni\",String(Date.now()).slice(-8));",
+                  "pm.collectionVariables.unset(\"id_aulavirtual\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+                  "if(pm.response.code===201){const v=pm.response.json()[\"codeval\"]; pm.test(\"ID nuevo valido\",()=>pm.expect(Number(v)).to.be.above(0)); if(/^\\d+$/.test(String(v)) && Number(v)>0) pm.collectionVariables.set(\"id_aulavirtual\",String(v));}",
+                  "if(!pm.collectionVariables.get(\"id_aulavirtual\")) pm.execution.setNextRequest(null);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomeval\": \"Evaluacion nuevo\",\n  \"feceval\": \"2026-11-26 12:00:00\",\n  \"codcurl\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/aulavirtual/evaluacionlms",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "aulavirtual",
+                "evaluacionlms"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 Actualizar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"codeval\"])).to.eql(pm.collectionVariables.get(\"id_aulavirtual\")));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_aulavirtual\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_aulavirtual\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomeval\": \"Evaluacion PA4 act.\",\n  \"feceval\": \"2026-11-26 12:00:00\",\n  \"codcurl\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/aulavirtual/evaluacionlms/12",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "aulavirtual",
+                "evaluacionlms",
+                "12"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 Deshabilitar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"codeval\"])).to.eql(pm.collectionVariables.get(\"id_aulavirtual\")));",
+                  "pm.test(\"Estado logico correcto\",()=>pm.expect([ false, 0 ]).to.include(pm.response.json()[\"esteval\"]));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_aulavirtual\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_aulavirtual\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/aulavirtual/evaluacionlms/12",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "aulavirtual",
+                "evaluacionlms",
+                "12"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 Habilitar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"codeval\"])).to.eql(pm.collectionVariables.get(\"id_aulavirtual\")));",
+                  "pm.test(\"Estado logico correcto\",()=>pm.expect([ true, 1 ]).to.include(pm.response.json()[\"esteval\"]));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_aulavirtual\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_aulavirtual\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/aulavirtual/evaluacionlms/12/habilitar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "aulavirtual",
+                "evaluacionlms",
+                "12",
+                "habilitar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 Error 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/aulavirtual/evaluacionlms/99999999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "aulavirtual",
+                "evaluacionlms",
+                "99999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 Error 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\",()=>pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}adfasdf",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/aulavirtual/evaluacionlms",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "aulavirtual",
+                "evaluacionlms"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09 Proceso integrado consulta-matricula-virtual",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"Respuesta integrada con dos entidades\",()=>pm.expect(Object.keys(pm.response.json()).length).to.be.at.least(2));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/aulavirtual/procesos/consulta-matricula-virtual/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "aulavirtual",
+                "procesos",
+                "consulta-matricula-virtual",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "persona",
+      "item": [
+        {
+          "name": "01 Listar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/persona/alumno",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "persona",
+                "alumno"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 Buscar existente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/persona/alumno/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "persona",
+                "alumno",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 Crear",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"marca\",String(Date.now()).slice(-10));",
+                  "pm.collectionVariables.set(\"dni\",String(Date.now()).slice(-8));",
+                  "pm.collectionVariables.unset(\"id_persona\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+                  "if(pm.response.code===201){const v=pm.response.json()[\"codalu\"]; pm.test(\"ID nuevo valido\",()=>pm.expect(Number(v)).to.be.above(0)); if(/^\\d+$/.test(String(v)) && Number(v)>0) pm.collectionVariables.set(\"id_persona\",String(v));}",
+                  "if(!pm.collectionVariables.get(\"id_persona\")) pm.execution.setNextRequest(null);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomalu\": \"Prueba\",\n  \"apepalu\": \"PA4\",\n  \"apemalu\": \"Demo\",\n  \"fecnac\": \"2000-01-01\",\n  \"numdoc\": \"123456789\",\n  \"nacalu\": \"Peruana\",\n  \"diralu\": \"Direccion de prueba\",\n  \"coralu\": \"pa4e.com\",\n  \"coddis\": 1,\n  \"codsex\": 1,\n  \"codtipd\": 1,\n  \"codestc\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/persona/alumno",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "persona",
+                "alumno"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 Actualizar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"codalu\"])).to.eql(pm.collectionVariables.get(\"id_persona\")));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_persona\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_persona\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomalu\": \"Prueba act.\",\n  \"apepalu\": \"PA4\",\n  \"apemalu\": \"Demo\",\n  \"fecnac\": \"2000-01-01\",\n  \"numdoc\": \"{{dni}}\",\n  \"nacalu\": \"Peruana\",\n  \"diralu\": \"Direccion de prueba\",\n  \"coralu\": \"pa4{{marca}}@example.com\",\n  \"coddis\": 1,\n  \"codsex\": 1,\n  \"codtipd\": 1,\n  \"codestc\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/persona/alumno/12",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "persona",
+                "alumno",
+                "12"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 Deshabilitar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"codalu\"])).to.eql(pm.collectionVariables.get(\"id_persona\")));",
+                  "pm.test(\"Estado logico correcto\",()=>pm.expect([ false, 0 ]).to.include(pm.response.json()[\"estalu\"]));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_persona\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_persona\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/persona/alumno/12",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "persona",
+                "alumno",
+                "12"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 Habilitar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"codalu\"])).to.eql(pm.collectionVariables.get(\"id_persona\")));",
+                  "pm.test(\"Estado logico correcto\",()=>pm.expect([ true, 1 ]).to.include(pm.response.json()[\"estalu\"]));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_persona\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_persona\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/persona/alumno/12/habilitar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "persona",
+                "alumno",
+                "12",
+                "habilitar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 Error 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/persona/alumno/99999999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "persona",
+                "alumno",
+                "99999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 Error 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\",()=>pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}dasfdaf",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/persona/alumno",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "persona",
+                "alumno"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "seguridad",
+      "item": [
+        {
+          "name": "01 Listar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/seguridad/rol",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "seguridad",
+                "rol"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 Buscar existente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/seguridad/rol/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "seguridad",
+                "rol",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 Crear",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"marca\",String(Date.now()).slice(-10));",
+                  "pm.collectionVariables.set(\"dni\",String(Date.now()).slice(-8));",
+                  "pm.collectionVariables.unset(\"id_seguridad\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+                  "if(pm.response.code===201){const v=pm.response.json()[\"codrol\"]; pm.test(\"ID nuevo valido\",()=>pm.expect(Number(v)).to.be.above(0)); if(/^\\d+$/.test(String(v)) && Number(v)>0) pm.collectionVariables.set(\"id_seguridad\",String(v));}",
+                  "if(!pm.collectionVariables.get(\"id_seguridad\")) pm.execution.setNextRequest(null);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomrol\": \"PA4pru\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/seguridad/rol",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "seguridad",
+                "rol"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 Actualizar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"codrol\"])).to.eql(pm.collectionVariables.get(\"id_seguridad\")));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_seguridad\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_seguridad\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomrol\": \"PA4 {{marca}} act.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/seguridad/rol/8",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "seguridad",
+                "rol",
+                "8"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 Deshabilitar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"codrol\"])).to.eql(pm.collectionVariables.get(\"id_seguridad\")));",
+                  "pm.test(\"Estado logico correcto\",()=>pm.expect([ false, 0 ]).to.include(pm.response.json()[\"estrol\"]));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_seguridad\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_seguridad\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/seguridad/rol/8",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "seguridad",
+                "rol",
+                "8"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 Habilitar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"codrol\"])).to.eql(pm.collectionVariables.get(\"id_seguridad\")));",
+                  "pm.test(\"Estado logico correcto\",()=>pm.expect([ true, 1 ]).to.include(pm.response.json()[\"estrol\"]));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_seguridad\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_seguridad\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/seguridad/rol/8/habilitar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "seguridad",
+                "rol",
+                "8",
+                "habilitar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 Error 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/seguridad/rol/99999999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "seguridad",
+                "rol",
+                "99999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 Error 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\",()=>pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{asdfasdf}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/seguridad/rol",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "seguridad",
+                "rol"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "catalogo",
+      "item": [
+        {
+          "name": "01 Listar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/catalogo/distrito",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "catalogo",
+                "distrito"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 Buscar existente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/catalogo/distrito/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "catalogo",
+                "distrito",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 Crear",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"marca\",String(Date.now()).slice(-10));",
+                  "pm.collectionVariables.set(\"dni\",String(Date.now()).slice(-8));",
+                  "pm.collectionVariables.unset(\"id_catalogo\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\",()=>pm.response.to.have.status(201));",
+                  "if(pm.response.code===201){const v=pm.response.json()[\"coddis\"]; pm.test(\"ID nuevo valido\",()=>pm.expect(Number(v)).to.be.above(0)); if(/^\\d+$/.test(String(v)) && Number(v)>0) pm.collectionVariables.set(\"id_catalogo\",String(v));}",
+                  "if(!pm.collectionVariables.get(\"id_catalogo\")) pm.execution.setNextRequest(null);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomdis\": \"PA4 prueba\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/catalogo/distrito",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "catalogo",
+                "distrito"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 Actualizar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"coddis\"])).to.eql(pm.collectionVariables.get(\"id_catalogo\")));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_catalogo\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_catalogo\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomdis\": \"PA4 aa act.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/catalogo/distrito/51",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "catalogo",
+                "distrito",
+                "51"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 Deshabilitar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"coddis\"])).to.eql(pm.collectionVariables.get(\"id_catalogo\")));",
+                  "pm.test(\"Estado logico correcto\",()=>pm.expect([ false, 0 ]).to.include(pm.response.json()[\"estdis\"]));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_catalogo\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_catalogo\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/catalogo/distrito/51",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "catalogo",
+                "distrito",
+                "51"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 Habilitar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+                  "pm.test(\"ID del registro de prueba\",()=>pm.expect(String(pm.response.json()[\"coddis\"])).to.eql(pm.collectionVariables.get(\"id_catalogo\")));",
+                  "pm.test(\"Estado logico correcto\",()=>pm.expect([ true, 1 ]).to.include(pm.response.json()[\"estdis\"]));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get(\"id_catalogo\")) { pm.execution.skipRequest(); }",
+                  "const id=pm.collectionVariables.get(\"id_catalogo\");",
+                  "if(!id || !/^\\d+$/.test(id) || Number(id)<=0){pm.execution.setNextRequest(null);pm.execution.skipRequest();}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/catalogo/distrito/51/habilitar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "catalogo",
+                "distrito",
+                "51",
+                "habilitar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 Error 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\",()=>pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8190/api/catalogo/distrito/99999999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "catalogo",
+                "distrito",
+                "99999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 Error 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\",()=>pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}asdfadsfasdf",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8190/api/catalogo/distrito",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8190",
+              "path": [
+                "api",
+                "catalogo",
+                "distrito"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8190"
+    },
+    {
+      "key": "marca",
+      "value": ""
+    },
+    {
+      "key": "dni",
+      "value": ""
+    },
+    {
+      "key": "id_academico",
+      "value": ""
+    },
+    {
+      "key": "id_financiero",
+      "value": ""
+    },
+    {
+      "key": "id_biblioteca",
+      "value": ""
+    },
+    {
+      "key": "id_aulavirtual",
+      "value": ""
+    },
+    {
+      "key": "id_persona",
+      "value": ""
+    },
+    {
+      "key": "id_seguridad",
+      "value": ""
+    },
+    {
+      "key": "id_catalogo",
+      "value": ""
+    }
+  ]
+}

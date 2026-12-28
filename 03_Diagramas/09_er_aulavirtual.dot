@@ -1,0 +1,12 @@
+digraph G { graph [rankdir=LR, bgcolor="white",pad=.2,nodesep=.25,ranksep=.45]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial",fontsize=11]; edge [fontname="Arial",fontsize=9];
+"cursolms" [shape=record,label="{cursolms|codcurl\lcodpla\lestcurl\lcodsec\l}",fillcolor="#e7effa"];
+"evaluacionlms" [shape=record,label="{evaluacionlms|codeval\lnomeval\ldeseval\lfeceval\lesteval\lcodcurl\l}",fillcolor="#e7effa"];
+"matriculalms" [shape=record,label="{matriculalms|nummatl\lfecmatl\lestmatl\lcodalu\lcodcurl\lcodroll\l}",fillcolor="#e7effa"];
+"planestudio" [label="planestudio\nacademico (API)",style="dashed,filled",fillcolor="#fff0d4"]; "cursolms" -> "planestudio" [style=dashed,label="codpla"];
+"seccion" [label="seccion\nacademico (API)",style="dashed,filled",fillcolor="#fff0d4"]; "cursolms" -> "seccion" [style=dashed,label="codsec"];
+"evaluacionlms" -> "cursolms" [label="codcurl"];
+"alumno" [label="alumno\npersona (API)",style="dashed,filled",fillcolor="#fff0d4"]; "matriculalms" -> "alumno" [style=dashed,label="codalu"];
+"matriculalms" -> "cursolms" [label="codcurl"];
+"rollms" [label="rollms\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "matriculalms" -> "rollms" [style=dashed,label="codroll"];
+
+}

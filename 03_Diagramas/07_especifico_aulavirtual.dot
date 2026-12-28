@@ -1,0 +1,6 @@
+digraph G { graph [rankdir=LR, bgcolor="white",pad=.2]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial"]; edge [fontname="Arial",fontsize=9];
+"Actor" -> "Gateway" [label="solicitud"];
+"Gateway" -> "aulavirtual" [label="REST"];
+"aulavirtual" -> "evaluacionlms" [label="validar y guardar"];
+"evaluacionlms" -> "Respuesta" [label="resultado"];
+}

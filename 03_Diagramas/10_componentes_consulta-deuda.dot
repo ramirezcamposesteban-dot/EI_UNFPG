@@ -1,0 +1,7 @@
+digraph G { graph [rankdir=LR, bgcolor="white",pad=.2]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial"]; edge [fontname="Arial",fontsize=9];
+"Postman" -> "Gateway" [label="HTTP"];
+"Gateway" -> "financiero" [label="REST"];
+"financiero" -> "academico" [label="OpenFeign"];
+"financiero" -> "ordenpago" [label="JDBC"];
+"academico" -> "matricula" [label="JDBC"];
+}

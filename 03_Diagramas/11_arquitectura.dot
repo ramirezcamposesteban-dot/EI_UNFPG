@@ -1,0 +1,11 @@
+digraph G { graph [rankdir=TB, bgcolor="white",pad=.2,nodesep=.25,ranksep=.45]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial",fontsize=11]; edge [fontname="Arial",fontsize=9];
+Cliente -> "Gateway :8190";
+"Gateway :8190" -> "academico :8181"; "academico :8181" -> "bd_unfpg_academico\nMySQL :3307" [label="JDBC"];
+"Gateway :8190" -> "financiero :8182"; "financiero :8182" -> "bd_unfpg_financiero\nPostgreSQL :5432" [label="JDBC"];
+"Gateway :8190" -> "biblioteca :8183"; "biblioteca :8183" -> "bd_unfpg_biblioteca\nMySQL :3307" [label="JDBC"];
+"Gateway :8190" -> "aulavirtual :8187"; "aulavirtual :8187" -> "bd_unfpg_aulavirtual\nPostgreSQL :5432" [label="JDBC"];
+"Gateway :8190" -> "persona :8088"; "persona :8088" -> "bd_unfpg_persona\nMySQL :3307" [label="JDBC"];
+"Gateway :8190" -> "seguridad :8089"; "seguridad :8089" -> "bd_unfpg_seguridad\nPostgreSQL :5432" [label="JDBC"];
+"Gateway :8190" -> "catalogo :8192"; "catalogo :8192" -> "bd_unfpg_catalogo\nPostgreSQL :5432" [label="JDBC"];
+
+}

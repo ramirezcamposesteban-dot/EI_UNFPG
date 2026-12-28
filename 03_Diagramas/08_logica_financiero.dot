@@ -1,0 +1,5 @@
+digraph G { graph [rankdir=LR, bgcolor="white",pad=.2]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial"]; edge [fontname="Arial",fontsize=9];
+"financiero Controllers" -> "DomainService" -> "DomainRepository" -> "JdbcTemplate";
+"JdbcTemplate" -> "ordenpago" [label="accede"];
+"JdbcTemplate" -> "pago" [label="accede"];
+}

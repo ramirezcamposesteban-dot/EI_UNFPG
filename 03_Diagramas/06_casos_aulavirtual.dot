@@ -1,0 +1,8 @@
+digraph G { graph [rankdir=LR, bgcolor="white",pad=.2]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial"]; edge [fontname="Arial",fontsize=9];
+"Docente / Alumno" -> "Listar evaluacionlms" [label=""];
+"Docente / Alumno" -> "Buscar evaluacionlms" [label=""];
+"Docente / Alumno" -> "Registrar evaluacionlms" [label=""];
+"Docente / Alumno" -> "Actualizar evaluacionlms" [label=""];
+"Docente / Alumno" -> "Deshabilitar evaluacionlms" [label=""];
+"Docente / Alumno" -> "Habilitar evaluacionlms" [label=""];
+}

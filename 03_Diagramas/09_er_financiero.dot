@@ -1,0 +1,10 @@
+digraph G { graph [rankdir=LR, bgcolor="white",pad=.2,nodesep=.25,ranksep=.45]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial",fontsize=11]; edge [fontname="Arial",fontsize=9];
+"ordenpago" [shape=record,label="{ordenpago|codordpag\lfecordpag\lmonto\lestordpag\lnummat\lcodconp\lcodmetp\lcodestp\l}",fillcolor="#e7effa"];
+"pago" [shape=record,label="{pago|codpag\lfecpag\lmontopag\lestpag\lcodordpag\l}",fillcolor="#e7effa"];
+"conceptopago" [label="conceptopago\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "ordenpago" -> "conceptopago" [style=dashed,label="codconp"];
+"matricula" [label="matricula\nacademico (API)",style="dashed,filled",fillcolor="#fff0d4"]; "ordenpago" -> "matricula" [style=dashed,label="nummat"];
+"metodopago" [label="metodopago\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "ordenpago" -> "metodopago" [style=dashed,label="codmetp"];
+"estadopago" [label="estadopago\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "ordenpago" -> "estadopago" [style=dashed,label="codestp"];
+"pago" -> "ordenpago" [label="codordpag"];
+
+}

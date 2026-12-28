@@ -1,0 +1,13 @@
+.metadata/ 
+.settings/ 
+.classpath 
+.project 
+bin/ 
+target/ 
+pom.xml.tag 
+pom.xml.releaseBackup 
+pom.xml.versionsBackup 
+.env 
+application-local.properties 
+.DS_Store 
+Thumbs.db

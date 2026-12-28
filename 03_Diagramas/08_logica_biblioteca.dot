@@ -1,0 +1,6 @@
+digraph G { graph [rankdir=LR, bgcolor="white",pad=.2]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial"]; edge [fontname="Arial",fontsize=9];
+"biblioteca Controllers" -> "DomainService" -> "DomainRepository" -> "JdbcTemplate";
+"JdbcTemplate" -> "libro" [label="accede"];
+"JdbcTemplate" -> "ejemplarlibro" [label="accede"];
+"JdbcTemplate" -> "prestamolibro" [label="accede"];
+}

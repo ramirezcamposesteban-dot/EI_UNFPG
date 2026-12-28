@@ -1,0 +1,26 @@
+digraph G { graph [rankdir=LR, bgcolor="white",pad=.2,nodesep=.25,ranksep=.45]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial",fontsize=11]; edge [fontname="Arial",fontsize=9];
+"alumno" [shape=record,label="{alumno|codalu\lnomalu\lapepalu\lapemalu\lfecnac\lnumdoc\lnacalu\ldiralu\ltelalu\lcelalu\lcoralu\lestalu\lcrealu\lcoddis\lcodsex\lcodtipd\lcodestc\l}",fillcolor="#e7effa"];
+"docente" [shape=record,label="{docente|coddoc\lnomdoc\lapepdoc\lapemdoc\lfecnac\lnumdoc\lnacdoc\ldirdoc\lteldoc\lceldoc\lcordoc\lestdoc\lcredoc\lsuedoc\lcoddis\lcodsex\lcodtipd\lcodestc\l}",fillcolor="#e7effa"];
+"docentegrado" [shape=record,label="{docentegrado|coddoc\lcodgrai\linstitucion\lanioobtencion\lnomesp\l}",fillcolor="#e7effa"];
+"empleado" [shape=record,label="{empleado|codemp\lnomemp\lapepemp\lapememp\lfecnac\lnumdoc\lnacemp\ldiremp\ltelemp\lcelemp\lcoremp\lestemp\lcreemp\lsueemp\lcodare\lcodcar\lcoddis\lcodsex\lcodtipd\lcodestc\l}",fillcolor="#e7effa"];
+"empleadogrado" [shape=record,label="{empleadogrado|codemp\lcodgrai\linstitucion\lanioobtencion\lnomesp\l}",fillcolor="#e7effa"];
+"distrito" [label="distrito\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "alumno" -> "distrito" [style=dashed,label="coddis"];
+"sexo" [label="sexo\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "alumno" -> "sexo" [style=dashed,label="codsex"];
+"tipodocumento" [label="tipodocumento\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "alumno" -> "tipodocumento" [style=dashed,label="codtipd"];
+"estadocivil" [label="estadocivil\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "alumno" -> "estadocivil" [style=dashed,label="codestc"];
+"distrito" [label="distrito\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "docente" -> "distrito" [style=dashed,label="coddis"];
+"sexo" [label="sexo\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "docente" -> "sexo" [style=dashed,label="codsex"];
+"tipodocumento" [label="tipodocumento\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "docente" -> "tipodocumento" [style=dashed,label="codtipd"];
+"estadocivil" [label="estadocivil\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "docente" -> "estadocivil" [style=dashed,label="codestc"];
+"docentegrado" -> "docente" [label="coddoc"];
+"gradoinstruccion" [label="gradoinstruccion\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "docentegrado" -> "gradoinstruccion" [style=dashed,label="codgrai"];
+"areaempleo" [label="areaempleo\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "empleado" -> "areaempleo" [style=dashed,label="codare"];
+"cargo" [label="cargo\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "empleado" -> "cargo" [style=dashed,label="codcar"];
+"distrito" [label="distrito\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "empleado" -> "distrito" [style=dashed,label="coddis"];
+"sexo" [label="sexo\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "empleado" -> "sexo" [style=dashed,label="codsex"];
+"tipodocumento" [label="tipodocumento\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "empleado" -> "tipodocumento" [style=dashed,label="codtipd"];
+"estadocivil" [label="estadocivil\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "empleado" -> "estadocivil" [style=dashed,label="codestc"];
+"empleadogrado" -> "empleado" [label="codemp"];
+"gradoinstruccion" [label="gradoinstruccion\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "empleadogrado" -> "gradoinstruccion" [style=dashed,label="codgrai"];
+
+}

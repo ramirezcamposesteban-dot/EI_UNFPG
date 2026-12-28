@@ -1,0 +1,12 @@
+digraph G { graph [rankdir=LR, bgcolor="white",pad=.2,nodesep=.25,ranksep=.45]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial",fontsize=11]; edge [fontname="Arial",fontsize=9];
+"libro" [shape=record,label="{libro|codlib\lisbnlib\ltitlib\lautlib\ldeslib\lestlib\lcodcatl\lcodedi\l}",fillcolor="#e7effa"];
+"ejemplarlibro" [shape=record,label="{ejemplarlibro|codeje\lcodlib\lcodejemplar\lestadoeje\lesteje\l}",fillcolor="#e7effa"];
+"prestamolibro" [shape=record,label="{prestamolibro|numpre\lfecpre\lfecdpre\ldevpre\lestpre\lcodalu\lcodeje\lcodestl\l}",fillcolor="#e7effa"];
+"categorialibro" [label="categorialibro\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "libro" -> "categorialibro" [style=dashed,label="codcatl"];
+"editorial" [label="editorial\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "libro" -> "editorial" [style=dashed,label="codedi"];
+"ejemplarlibro" -> "libro" [label="codlib"];
+"alumno" [label="alumno\npersona (API)",style="dashed,filled",fillcolor="#fff0d4"]; "prestamolibro" -> "alumno" [style=dashed,label="codalu"];
+"prestamolibro" -> "ejemplarlibro" [label="codeje"];
+"estadoprestamolibro" [label="estadoprestamolibro\ncatalogo (API)",style="dashed,filled",fillcolor="#fff0d4"]; "prestamolibro" -> "estadoprestamolibro" [style=dashed,label="codestl"];
+
+}

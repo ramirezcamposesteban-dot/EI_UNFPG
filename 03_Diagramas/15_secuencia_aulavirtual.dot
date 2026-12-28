@@ -1,0 +1,3 @@
+digraph G { graph [rankdir=TB, bgcolor="white",pad=.2,nodesep=.25,ranksep=.45]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial",fontsize=11]; edge [fontname="Arial",fontsize=9];
+"1 Cliente" -> "2 Gateway" -> "3 aulavirtual" -> "4 BD local"; "4 BD local" -> "5 aulavirtual obtiene referencia" -> "6 persona (Feign)" -> "7 BD remota" -> "8 JSON combinado";
+}

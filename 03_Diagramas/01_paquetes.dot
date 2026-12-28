@@ -1,0 +1,9 @@
+digraph G { graph [rankdir=LR, bgcolor="white",pad=.2]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial"]; edge [fontname="Arial",fontsize=9];
+"unfpg" -> "academico" [label="contiene"];
+"unfpg" -> "financiero" [label="contiene"];
+"unfpg" -> "biblioteca" [label="contiene"];
+"unfpg" -> "aulavirtual" [label="contiene"];
+"unfpg" -> "persona" [label="contiene"];
+"unfpg" -> "seguridad" [label="contiene"];
+"unfpg" -> "catalogo" [label="contiene"];
+}

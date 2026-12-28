@@ -1,0 +1,9 @@
+digraph G { graph [rankdir=LR, bgcolor="white",pad=.2]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial"]; edge [fontname="Arial",fontsize=9];
+"academico" -> "Mantener facultad" [label="incluye"];
+"financiero" -> "Mantener ordenpago" [label="incluye"];
+"biblioteca" -> "Mantener libro" [label="incluye"];
+"aulavirtual" -> "Mantener evaluacionlms" [label="incluye"];
+"persona" -> "Mantener alumno" [label="incluye"];
+"seguridad" -> "Mantener rol" [label="incluye"];
+"catalogo" -> "Mantener distrito" [label="incluye"];
+}

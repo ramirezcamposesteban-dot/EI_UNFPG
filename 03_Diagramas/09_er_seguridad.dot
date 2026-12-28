@@ -1,0 +1,11 @@
+digraph G { graph [rankdir=LR, bgcolor="white",pad=.2,nodesep=.25,ranksep=.45]; node [shape=box,style="rounded,filled",fillcolor="#e7effa",fontname="Arial",fontsize=11]; edge [fontname="Arial",fontsize=9];
+"rol" [shape=record,label="{rol|codrol\lnomrol\lestrol\l}",fillcolor="#e7effa"];
+"usuario" [shape=record,label="{usuario|codusu\lnomusu\lclausu\lcorusu\lcreusu\lestusu\lcodalu\lcoddoc\lcodemp\l}",fillcolor="#e7effa"];
+"usuariorol" [shape=record,label="{usuariorol|codusu\lcodrol\l}",fillcolor="#e7effa"];
+"alumno" [label="alumno\npersona (API)",style="dashed,filled",fillcolor="#fff0d4"]; "usuario" -> "alumno" [style=dashed,label="codalu"];
+"docente" [label="docente\npersona (API)",style="dashed,filled",fillcolor="#fff0d4"]; "usuario" -> "docente" [style=dashed,label="coddoc"];
+"empleado" [label="empleado\npersona (API)",style="dashed,filled",fillcolor="#fff0d4"]; "usuario" -> "empleado" [style=dashed,label="codemp"];
+"usuariorol" -> "usuario" [label="codusu"];
+"usuariorol" -> "rol" [label="codrol"];
+
+}
